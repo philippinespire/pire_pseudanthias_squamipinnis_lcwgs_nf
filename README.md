@@ -119,7 +119,7 @@ cp /archive/carpenterlab/pire/pire_pseudanthias_squamipinnis_lcwgs/nf-angsd-dive
 cd nf-trim-generode
 ```
 
-Manually adjust the samplesheet file to keep only the Psq individuals that Jem Baldisimo identified from her no-outlier run of [nf-angsd-diversity](/archive/carpenterlab/pire/pire_pseudanthias_squamipinnis_lcwgs/nf-angsd-diversity-nooutlier/inputfiles/samplesheet.csv).
+Manually adjust the samplesheet file to keep only the Psq individuals that Jem Baldisimo identified from her no-outlier run of `nf-angsd-diversity` (`/archive/carpenterlab/pire/pire_pseudanthias_squamipinnis_lcwgs/nf-angsd-diversity-nooutlier/inputfiles/samplesheet.csv`).
 
 Update `main.nf` to
 
@@ -138,16 +138,132 @@ nextflow run main.nf -c nextflow.config -profile wahab
 ```
 See `results` for the output.
 
-Some of the qualty control plots:
-![amber read length](nf-trim-generode/results-iridian/summary_reports/amber_read_length_distribution.png)
-![contig depths](nf-trim-generode/results-iridian/summary_reports/depth_by_contig_histogram.png)
-![individual depths](nf-trim-generode/results-iridian/summary_reports/depth_by_individual_histogram.png)
-![individual summary stats](nf-trim-generode/results-iridian/summary_reports/individual_summary_metrics_boxplots.png)
-![amber mismatches](nf-trim-generode/results-iridian/summary_reports/amber_mismatch_frequencies.png)
-![mapdamage mismatches](nf-trim-generode/results-iridian/summary_reports/mapdamage_overlay.png)
+### Summary plots
+Expected historical damage patterns. Lots of soft-clipping.
+![amber mismatches](nf-trim-generode/results/summary_reports/amber_mismatch_frequencies.png)
+![mapdamage mismatches](nf-trim-generode/results/summary_reports/mapdamage_overlay.png)
+![amber read length](nf-trim-generode/results/summary_reports/amber_read_length_distribution.png)
+
+Some contigs have very high depth:
+![contig depths](nf-trim-generode/results/summary_reports/depth_by_contig_histogram.png)
+
+What are they?
+```
+awk 'NR==1 || $3 > 10' nf-trim-generode/results/summary_reports/contig_depth_summary.tsv
+```
+The output:
+```
+contig  era     depth
+NODE_1309_length_41580_cov_35.796847    historical      11.9579
+NODE_1606_length_38708_cov_6.956798     historical      243.882
+NODE_1606_length_38708_cov_6.956798     modern  15.2831
+NODE_1843_length_36783_cov_4.965325     historical      13.0436
+NODE_1843_length_36783_cov_4.965325     modern  12.0464
+NODE_1889_length_36414_cov_4.574886     historical      53.5266
+NODE_1889_length_36414_cov_4.574886     modern  12.9216
+NODE_264_length_64601_cov_81.211947     historical      15.3483
+NODE_3010_length_30302_cov_78.907460    historical      15.9671
+NODE_305_length_62736_cov_6.184364      historical      17.2653
+NODE_3176_length_29675_cov_6.205234     historical      10.2004
+NODE_3545_length_28377_cov_7.575111     historical      57.9675
+NODE_3571_length_28269_cov_23.403195    historical      14.817
+NODE_3657_length_28015_cov_5.358110     historical      11.5542
+NODE_3701_length_27871_cov_7.444981     historical      13.7726
+NODE_4013_length_26949_cov_5.127300     historical      16.3424
+NODE_4013_length_26949_cov_5.127300     modern  19.6521
+NODE_4084_length_26725_cov_5.769887     historical      10.7272
+NODE_4676_length_25122_cov_4.200336     historical      16.2188
+NODE_4812_length_24779_cov_7.599919     historical      11.6532
+NODE_5107_length_24055_cov_6.020120     historical      40.093
+NODE_5107_length_24055_cov_6.020120     modern  101.707
+NODE_5144_length_23989_cov_7.851109     historical      31.7476
+NODE_5144_length_23989_cov_7.851109     modern  10.8355
+NODE_5246_length_23756_cov_7.566217     historical      12.1555
+NODE_5302_length_23637_cov_5.903433     historical      74.4999
+NODE_5749_length_22761_cov_3.797238     modern  25.5218
+NODE_5930_length_22420_cov_5.728776     historical      39.5572
+NODE_5930_length_22420_cov_5.728776     modern  42.5146
+NODE_6431_length_21566_cov_17.935296    historical      10.2716
+NODE_6547_length_21353_cov_6.125294     historical      13.1538
+NODE_6762_length_20992_cov_18.847174    historical      19.9141
+NODE_6847_length_20845_cov_6.922057     historical      258.675
+NODE_6847_length_20845_cov_6.922057     modern  59.4996
+NODE_702_length_50482_cov_5.670425      historical      14.9579
+```
+
+Save these:
+```
+awk 'NR==1 || $3 > 10' nf-trim-generode/results/summary_reports/contig_depth_summary.tsv > nf-trim-generode/results/summary_reports/high_depth_contigs.tsv
+```
+
+Quite a few individuals have depth < 1.
+![individual depths](nf-trim-generode/results/summary_reports/depth_by_individual_histogram.png)
+![individual summary stats](nf-trim-generode/results/summary_reports/individual_summary_metrics_boxplots.png)
 
 Genome masking plots:
-![genome masking summary](nf-trim-generode/results-iridian/summary_reports/genome_masking_summary_bar.png)
-![genome masking tracks](nf-trim-generode/results-iridian/summary_reports/genome_masking_manhattan.png)
+![genome masking tracks](nf-trim-generode/results/summary_reports/genome_masking_manhattan.png)
+
+Add up how much was masked by repeatmodeler and CpG extraction:
+```
+bash
+awk '
+FNR==NR { total_bp += $2; next }
+{ masked_bp += ($3 - $2) }
+END {
+    printf "Total genome bp:  %d\n", total_bp
+    printf "Total masked bp:  %d\n", masked_bp
+    printf "Percent masked:   %.2f%%\n", (masked_bp / total_bp) * 100
+}' /archive/carpenterlab/pire/pire_pseudanthias_squamipinnis_lcwgs/2nd_sequencing_run/GenErode/reference/reference.denovoSSL.Psq20k.rename.fasta.fai nf-trim-generode/results/large_data/reference/reference.denovoSSL.Psq20k.rename.combined_mask.bed
+```
+Reports:
+```
+Total genome bp:  240707005
+Total masked bp:  79512095
+Percent masked:   33.03%
+```
+
+### Clean up
+Remove the 437G temporary work directory:
+```
+du -h nf-trim-generode/ --max-depth=1
+rm -r nf-pipelines/nf-trim-generode/work/
+```
 
 
+## 3 Genotyping and pop gen
+Malin, 2026 November.
+
+Start by copying over the pipeline from the repo:
+```
+rsync -a --exclude='work/' --exclude='results/' --exclude='data' --exclude='.nextflow/' --exclude='.nextflow.log*' /archive/carpenterlab/pire/mpinsky/nf-pipelines/nf-angsd-selection/ nf-angsd-selection/
+cd nf-angsd-selection
+``````
+
+Make a contig list for the genome, keeping only the first column when contig names have spaces in them:
+```
+awk '/^>/ {sub(/^>/, ""); print $1}' /archive/carpenterlab/pire/pire_pseudanthias_squamipinnis_lcwgs/2nd_sequencing_run/GenErode/reference/reference.denovoSSL.Psq20k.rename.fasta > inputfiles/contig_list.txt
+```
+Remove the contigs that had unusually high depth from `nf-trim-generode`. Do this with a script because there are so many:
+```
+awk 'NR==FNR { if (NR>1) bad[$1]=1; next } !($1 in bad)' \
+    nf-trim-generode/results/summary_reports/high_depth_contigs.tsv \
+    nf-angsd-selection/inputfiles/contig_list.txt > nf-angsd-selection/inputfiles/contig_list.filtered.txt
+```
+
+Make the samplesheet with a custom script:
+```
+bash nf-angsd-selection/scripts/make_samplesheet_from_bam.sh
+```
+
+No need to remove individuals to match Jem Baldisimo, since those were already removed from `nf-trim-generode`. 
+
+Many historical individuals have low depth. Drop `min_ind_frac` to 0.5. Set to use the reference and the repeat-masking from `nf-trim-generode`. Set the use the filtered list of contigs. Set generations to 63 based on a generation time of 1.8 years (see `/archive/carpenterlab/pire/pire_pseudanthias_squamipinnis_lcwgs/nf-angsd-diversity-nooutlier/scripts/Ne_estimation_1site_Psq.R`).
+
+Start nextflow:
+```
+tmux new -s psqangsel
+bash
+module load container_env nextflow/23.10.1
+cd /archive/carpenterlab/pire/mpinsky/pire_pseudanthias_squamipinnis_lcwgs_nf/nf-angsd-selection
+nextflow run main.nf -profile wahab -resume
+```
