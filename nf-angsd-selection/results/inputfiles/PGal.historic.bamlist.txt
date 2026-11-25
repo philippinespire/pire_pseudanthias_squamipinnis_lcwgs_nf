@@ -1,0 +1,14 @@
+/archive/carpenterlab/pire/mpinsky/pire_pseudanthias_squamipinnis_lcwgs_nf/nf-trim-generode/results/large_data/bam_rescaled/PsqAGal027.rescaled.bam
+/archive/carpenterlab/pire/mpinsky/pire_pseudanthias_squamipinnis_lcwgs_nf/nf-trim-generode/results/large_data/bam_rescaled/PsqAGal030.rescaled.bam
+/archive/carpenterlab/pire/mpinsky/pire_pseudanthias_squamipinnis_lcwgs_nf/nf-trim-generode/results/large_data/bam_rescaled/PsqAGal031.rescaled.bam
+/archive/carpenterlab/pire/mpinsky/pire_pseudanthias_squamipinnis_lcwgs_nf/nf-trim-generode/results/large_data/bam_rescaled/PsqAGal038.rescaled.bam
+/archive/carpenterlab/pire/mpinsky/pire_pseudanthias_squamipinnis_lcwgs_nf/nf-trim-generode/results/large_data/bam_rescaled/PsqAGal046.rescaled.bam
+/archive/carpenterlab/pire/mpinsky/pire_pseudanthias_squamipinnis_lcwgs_nf/nf-trim-generode/results/large_data/bam_rescaled/PsqAGal050.rescaled.bam
+/archive/carpenterlab/pire/mpinsky/pire_pseudanthias_squamipinnis_lcwgs_nf/nf-trim-generode/results/large_data/bam_rescaled/PsqAGal060.rescaled.bam
+/archive/carpenterlab/pire/mpinsky/pire_pseudanthias_squamipinnis_lcwgs_nf/nf-trim-generode/results/large_data/bam_rescaled/PsqAGal061.rescaled.bam
+/archive/carpenterlab/pire/mpinsky/pire_pseudanthias_squamipinnis_lcwgs_nf/nf-trim-generode/results/large_data/bam_rescaled/PsqAGal063.rescaled.bam
+/archive/carpenterlab/pire/mpinsky/pire_pseudanthias_squamipinnis_lcwgs_nf/nf-trim-generode/results/large_data/bam_rescaled/PsqAGal065.rescaled.bam
+/archive/carpenterlab/pire/mpinsky/pire_pseudanthias_squamipinnis_lcwgs_nf/nf-trim-generode/results/large_data/bam_rescaled/PsqAGal067.rescaled.bam
+/archive/carpenterlab/pire/mpinsky/pire_pseudanthias_squamipinnis_lcwgs_nf/nf-trim-generode/results/large_data/bam_rescaled/PsqAGal078.rescaled.bam
+/archive/carpenterlab/pire/mpinsky/pire_pseudanthias_squamipinnis_lcwgs_nf/nf-trim-generode/results/large_data/bam_rescaled/PsqAGal079.rescaled.bam
+/archive/carpenterlab/pire/mpinsky/pire_pseudanthias_squamipinnis_lcwgs_nf/nf-trim-generode/results/large_data/bam_rescaled/PsqAGal081.rescaled.bam

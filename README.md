@@ -267,3 +267,54 @@ module load container_env nextflow/23.10.1
 cd /archive/carpenterlab/pire/mpinsky/pire_pseudanthias_squamipinnis_lcwgs_nf/nf-angsd-selection
 nextflow run main.nf -profile wahab -resume
 ```
+
+### QA/QC plots
+The site frequency spectra from the pipeline look XX:
+
+![sfs](nf-angsd-selection/results/fst/sfs_summary_all_datasets.png)
+
+QC plots. Reference allele frequencies aren't obviously different between Albatross and modern samples. Strand bias is ok. The heterozygosity vs. depth plot show high diversity in low-depth modern and historical individuals, as expected from damage (not clear why also in modern).
+![qc plots](nf-angsd-selection/results/qc_bias/qc_bias_plots.png)
+![het vs depth](nf-angsd-selection/results/qc_bias/ind_het_vs_depth.png)
+
+### Selection
+A large number of loci across the genome are flagged as being putatively under selection. This seems odd.
+![chisq selection manhattan plot](nf-angsd-selection/results/selection/chisq_manhattan_PGal_final.png).
+
+In total, 5975 SNPs are excluded ([here](nf-angsd-selection/results/selection/iteration_summary.tsv)) and Ne = 1219 [1208, 1231] ([here](nf-angsd-selection/results/selection/ne_bootstrap.tsv)).
+
+This leaves (results [here](nf-angsd-selection/results/sites/site_counts.tsv)):
+```
+all_callable	113381356
+all_snps	1975727
+selected_loci	5975
+callable_neutral	113375381
+snps_neutral	1969752
+snps_pruned	332700
+snps_pruned_neutral	331673
+```
+
+### Sliding window FST
+Some regions have XX divergence through time (from all SNPs):
+![temporal fst sliding window](nf-angsd-selection/results/fst/PGal_all_callable_fst_manhattan.png)
+
+XX diverged regions with the putatively neutral set of loci:
+![neutral temporal fst sliding window](nf-angsd-selection/results/fst/PGal_callable_neutral_fst_manhattan.png)
+
+
+Weighted FST is [XX](nf-angsd-selection/results/fst/PGal_callable_neutral_hist_vs_mod.global_fst.txt), which is very slightly lower thans all SNPs at [XX](nf-angsd-selection/results/fst/PGal_all_callable_hist_vs_mod.global_fst.txt).
+
+### Structure
+In the PCA, pcangsd picked K=2, which means only the first PC is significant. These are made from putatively neutral, LD-pruned loci.
+![PCA](nf-angsd-selection/results/PCAngsd/Psq.pcangsd.plot.png)
+
+The admixture plot suggests little historical vs. modern differentiation.
+![admixture plot](nf-angsd-selection/results/PCAngsd/Psq.admixture.png)
+
+### Diversity
+Diversity declined through time at putatively neutral loci (no LD pruning here):
+
+![pi through time neutral](nf-angsd-selection/results/diversity/pi_historic_vs_modern_PGal_callable_neutral.png)
+
+Same for all SNPs:
+![pi through time all](nf-angsd-selection/results/diversity/pi_historic_vs_modern_PGal_all_callable.png)
