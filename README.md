@@ -1,5 +1,5 @@
 # pire_pseudanthias_squamipinnis_lcwgs_nf
-Nextflow pipelines run on Psq PGal. Start from Jem's work on [pire_pseudanthias_squamipinnis_lcwgs](https://github.com/philippinespire/pire_pseudanthias_squamipinnis_lcwgs). Goal is to see if the new pipelines address the peak at 0.5 in the SFS and neutral Fst > all snp FST.
+Nextflow pipelines run on Psq PGal. Start from Jem's work on [pire_pseudanthias_squamipinnis_lcwgs](https://github.com/philippinespire/pire_pseudanthias_squamipinnis_lcwgs). Also see [doi:10.5281/zenodo.21422212](https://doi.org/10.5281/zenodo.21422212).
 
 ## 1. Paralog detection
 Try the paralog-detection pipeline. Start by copying over the nextflow pipeline:
@@ -273,12 +273,12 @@ The site frequency spectra from the pipeline look good:
 
 ![sfs](nf-angsd-selection/results/fst/sfs_summary_all_datasets.png)
 
-QC plots. Reference allele frequencies aren't obviously different between Albatross and modern samples. Strand bias is ok. The heterozygosity vs. depth plot show higher diversity in low-depth modern and historical individuals, as expected from damage (not clear why also in modern).
+QC plots. Reference allele frequencies aren't obviously different between Albatross and modern samples. Strand bias is ok. The heterozygosity vs. depth plot show higher diversity in low-depth modern and historical individuals, as expected from damage.
 ![qc plots](nf-angsd-selection/results/qc_bias/qc_bias_plots.png)
 ![het vs depth](nf-angsd-selection/results/qc_bias/ind_het_vs_depth.png)
 
 ### Selection
-A large number of loci across the genome are flagged as being putatively under selection. This seems odd.
+A large number of loci across the genome are flagged as being putatively under selection.
 ![chisq selection manhattan plot](nf-angsd-selection/results/selection/chisq_manhattan_PGal_final.png).
 
 In total, 5975 SNPs are excluded ([here](nf-angsd-selection/results/selection/iteration_summary.tsv)) and Ne = 1219 [1208, 1231] ([here](nf-angsd-selection/results/selection/ne_bootstrap.tsv)).
