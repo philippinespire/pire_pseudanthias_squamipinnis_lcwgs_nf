@@ -269,11 +269,11 @@ nextflow run main.nf -profile wahab -resume
 ```
 
 ### QA/QC plots
-The site frequency spectra from the pipeline look XX:
+The site frequency spectra from the pipeline look good:
 
 ![sfs](nf-angsd-selection/results/fst/sfs_summary_all_datasets.png)
 
-QC plots. Reference allele frequencies aren't obviously different between Albatross and modern samples. Strand bias is ok. The heterozygosity vs. depth plot show high diversity in low-depth modern and historical individuals, as expected from damage (not clear why also in modern).
+QC plots. Reference allele frequencies aren't obviously different between Albatross and modern samples. Strand bias is ok. The heterozygosity vs. depth plot show higher diversity in low-depth modern and historical individuals, as expected from damage (not clear why also in modern).
 ![qc plots](nf-angsd-selection/results/qc_bias/qc_bias_plots.png)
 ![het vs depth](nf-angsd-selection/results/qc_bias/ind_het_vs_depth.png)
 
@@ -295,14 +295,14 @@ snps_pruned_neutral	331673
 ```
 
 ### Sliding window FST
-Some regions have XX divergence through time (from all SNPs):
+Low divergence through time (from all SNPs):
 ![temporal fst sliding window](nf-angsd-selection/results/fst/PGal_all_callable_fst_manhattan.png)
 
-XX diverged regions with the putatively neutral set of loci:
+Low divergence with the putatively neutral set of loci:
 ![neutral temporal fst sliding window](nf-angsd-selection/results/fst/PGal_callable_neutral_fst_manhattan.png)
 
 
-Weighted FST is [XX](nf-angsd-selection/results/fst/PGal_callable_neutral_hist_vs_mod.global_fst.txt), which is very slightly lower thans all SNPs at [XX](nf-angsd-selection/results/fst/PGal_all_callable_hist_vs_mod.global_fst.txt).
+Weighted FST at neutral loci is [0.0156](nf-angsd-selection/results/fst/PGal_callable_neutral_hist_vs_mod.global_fst.txt), which is very slightly lower thans all SNPs at [0.0162](nf-angsd-selection/results/fst/PGal_all_callable_hist_vs_mod.global_fst.txt).
 
 ### Structure
 In the PCA, pcangsd picked K=2, which means only the first PC is significant. These are made from putatively neutral, LD-pruned loci.
@@ -312,9 +312,15 @@ The admixture plot suggests little historical vs. modern differentiation.
 ![admixture plot](nf-angsd-selection/results/PCAngsd/Psq.admixture.png)
 
 ### Diversity
-Diversity declined through time at putatively neutral loci (no LD pruning here):
+Pi declined through time at putatively neutral loci (no LD pruning here):
 
 ![pi through time neutral](nf-angsd-selection/results/diversity/pi_historic_vs_modern_PGal_callable_neutral.png)
 
 Same for all SNPs:
 ![pi through time all](nf-angsd-selection/results/diversity/pi_historic_vs_modern_PGal_all_callable.png)
+
+Watterson's theta XX through time:
+![tW through time neutral](nf-angsd-selection/results/diversity/tW_historic_vs_modern_PGal_callable_neutral.png)
+
+XX for all SNPs:
+![tW through time all](nf-angsd-selection/results/diversity/tW_historic_vs_modern_PGal_all_callable.png)
