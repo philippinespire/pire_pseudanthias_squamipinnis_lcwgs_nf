@@ -319,8 +319,8 @@ Pi declined through time at putatively neutral loci (no LD pruning here):
 Same for all SNPs:
 ![pi through time all](nf-angsd-selection/results/diversity/pi_historic_vs_modern_PGal_all_callable.png)
 
-Watterson's theta XX through time:
+Watterson's theta increased through time:
 ![tW through time neutral](nf-angsd-selection/results/diversity/tW_historic_vs_modern_PGal_callable_neutral.png)
 
-XX for all SNPs:
+Same for all SNPs:
 ![tW through time all](nf-angsd-selection/results/diversity/tW_historic_vs_modern_PGal_all_callable.png)
