@@ -324,3 +324,9 @@ Watterson's theta increased through time:
 
 Same for all SNPs:
 ![tW through time all](nf-angsd-selection/results/diversity/tW_historic_vs_modern_PGal_all_callable.png)
+
+Tajima's D declined slightly through time:
+![D through time neutral](nf-angsd-selection/results/diversity/tajima_historic_vs_modern_PGal_callable_neutral.png)
+
+Same for all SNPs:
+![D through time all](nf-angsd-selection/results/diversity/tajima_historic_vs_modern_PGal_all_callable.png)
