@@ -1,6 +1,8 @@
 # pire_pseudanthias_squamipinnis_lcwgs_nf
 Nextflow pipelines run on Psq PGal. Start from Jem's work on [pire_pseudanthias_squamipinnis_lcwgs](https://github.com/philippinespire/pire_pseudanthias_squamipinnis_lcwgs). Also see [doi:10.5281/zenodo.21422212](https://doi.org/10.5281/zenodo.21422212).
 
+Note that some authorities restrict _P. squamipinnis_ to the western Indian Ocean and call the Philippines fish _P. cheirospilos_. 
+
 ## 1. Paralog detection
 Try the paralog-detection pipeline. Start by copying over the nextflow pipeline:
 ```
