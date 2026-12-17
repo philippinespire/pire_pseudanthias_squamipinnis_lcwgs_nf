@@ -1,5 +1,7 @@
 # pire_pseudanthias_squamipinnis_lcwgs_nf
-Nextflow pipelines run on Psq PGal. Start from Jem's work on [pire_pseudanthias_squamipinnis_lcwgs](https://github.com/philippinespire/pire_pseudanthias_squamipinnis_lcwgs). Also see [doi:10.5281/zenodo.21422212](https://doi.org/10.5281/zenodo.21422212).
+Nextflow pipelines run on Psq PGal. Start from Jem's work on [pire_pseudanthias_squamipinnis_lcwgs](https://github.com/philippinespire/pire_pseudanthias_squamipinnis_lcwgs). Also see [doi:10.5281/zenodo.21422212](https://doi.org/10.5281/zenodo.21422212). 
+
+Note that this fish in the Philippines has been propsed as _P. cheirospilos_ by Kuiter, R.H. (2004) _Serranidae and Plesiopidae. A Comprehensive Guide to Basslets, Hamlets, Longfins & relatives_. Aquatic Photographics, Seaford, Victoria, Australia, 212 pp. We continue to use _P. squamipinnis_ for this project.
 
 Note that some authorities restrict _P. squamipinnis_ to the western Indian Ocean and call the Philippines fish _P. cheirospilos_. 
 
