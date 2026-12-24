@@ -1,4 +1,6 @@
 # pire_pseudanthias_squamipinnis_lcwgs_nf
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25597887.svg)](https://doi.org/10.5281/zenodo.25597887)
+
 Nextflow pipelines run on Psq PGal. Start from Jem's work on [pire_pseudanthias_squamipinnis_lcwgs](https://github.com/philippinespire/pire_pseudanthias_squamipinnis_lcwgs). 
 
 Note that we now recognize this species as _P. cheirospilos_. See Kuiter, R.H. (2004) _Serranidae and Plesiopidae. A Comprehensive Guide to Basslets, Hamlets, Longfins & relatives_. Aquatic Photographics, Seaford, Victoria, Australia, 212 pp.
