@@ -1,9 +1,10 @@
 # pire_pseudanthias_squamipinnis_lcwgs_nf
 Nextflow pipelines run on Psq PGal. Start from Jem's work on [pire_pseudanthias_squamipinnis_lcwgs](https://github.com/philippinespire/pire_pseudanthias_squamipinnis_lcwgs). Also see [doi:10.5281/zenodo.21422212](https://doi.org/10.5281/zenodo.21422212). 
 
-Note that this fish in the Philippines has been propsed as _P. cheirospilos_ by Kuiter, R.H. (2004) _Serranidae and Plesiopidae. A Comprehensive Guide to Basslets, Hamlets, Longfins & relatives_. Aquatic Photographics, Seaford, Victoria, Australia, 212 pp. We continue to use _P. squamipinnis_ for this project.
+Note that we now recognize this species as _P. cheirospilos_. See Kuiter, R.H. (2004) _Serranidae and Plesiopidae. A Comprehensive Guide to Basslets, Hamlets, Longfins & relatives_. Aquatic Photographics, Seaford, Victoria, Australia, 212 pp.
 
-Note that some authorities restrict _P. squamipinnis_ to the western Indian Ocean and call the Philippines fish _P. cheirospilos_. 
+Analysis to accompany:  
+Baldisimo-Sepulveda, J., R. A. Abesamis, A. A. Bucol, R. D. Clark, M. Dehasque, K. S. Fitz, E. Garcia, C. Jablonski, G. Mazzei, I. R. Lopez, S. F. Magnuson, R. N. Muallil, L. R. Parenti, B. N. Reid, J. Rodriguez, M. L. Salvador, J. D. Selwyn, J. C. Whalen, C. E. Bird, M. L. Pinsky, K. E. Carpenter†. Winners and losers among coral reef fishes in Isla Verde, Philippines, after more than a century of environmental and anthropogenic change.
 
 ## 1. Paralog detection
 Try the paralog-detection pipeline. Start by copying over the nextflow pipeline:
